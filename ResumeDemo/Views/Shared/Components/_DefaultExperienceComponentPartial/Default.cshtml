@@ -1,0 +1,130 @@
+﻿@model List<ResumeDemo.Entities.Experience>
+<section id="experience">
+
+	<div class="container">
+
+		<!-- section title -->
+		<h2 class="section-title wow fadeInUp">Deneyimlerim</h2>
+
+		<div class="spacer" data-height="60"></div>
+
+		<div class="row">
+    <div class="col-12">
+
+        <div class="timeline exp bg-white rounded shadow-dark padding-40 overflow-hidden">
+
+            @foreach (var item in Model)
+            {
+                <div class="timeline-item">
+
+                    <div class="timeline-icon">
+                        <i class="icon-briefcase"></i>
+                    </div>
+
+                    <div class="timeline-content">
+                        <span class="time">
+                            @item.WorkPeriodDate
+                        </span>
+
+                        <h3 class="title">@item.Title</h3>
+                        <h4 class="company">@item.CompanyName</h4>
+
+                        <p class="description">
+                            @item.Description
+                        </p>
+                    </div>
+
+                </div>
+            }
+
+        </div>
+	</div>
+
+</section>
+<style>
+    /* Timeline Wrapper */
+    .timeline.exp {
+        position: relative;
+        padding-left: 60px;
+    }
+
+        /* Ana dikey çizgi */
+        .timeline.exp::before {
+            content: "";
+            position: absolute;
+            left: 28px;
+            top: 0;
+            width: 2px;
+            height: 100%;
+            background: #ff4c60;
+        }
+
+        /* Tek bir deneyim */
+        .timeline.exp .timeline-item {
+            position: relative;
+            margin-bottom: 45px;
+        }
+
+        /* İkon */
+        .timeline.exp .timeline-icon {
+            position: absolute;
+            left: -2px;
+            top: 0;
+            width: 36px;
+            height: 36px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+            text-align: center;
+            line-height: 36px;
+            color: #ff4c60;
+            font-size: 18px;
+            z-index: 2;
+        }
+
+        /* İçerik alanı */
+        .timeline.exp .timeline-content {
+            background: #fafaff;
+            border-radius: 14px;
+            padding: 22px 26px;
+            transition: all 0.3s ease;
+        }
+
+            /* Hover efekti */
+            .timeline.exp .timeline-content:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            }
+
+        /* Tarih */
+        .timeline.exp .time {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #8b88b1;
+            margin-bottom: 6px;
+        }
+
+        /* Başlık */
+        .timeline.exp .title {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 4px 0;
+        }
+
+        /* Şirket adı */
+        .timeline.exp .company {
+            font-size: 15px;
+            font-weight: 600;
+            color: #6c6ce5;
+            margin-bottom: 10px;
+        }
+
+        /* Açıklama */
+        .timeline.exp .description {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #555;
+        }
+</style>
+

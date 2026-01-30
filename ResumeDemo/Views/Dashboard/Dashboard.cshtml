@@ -1,0 +1,207 @@
+﻿@model DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="flex-1 overflow-y-auto p-8">
+    <div class="max-w-7xl mx-auto space-y-8">
+
+        <div class="relative rounded-2xl overflow-hidden shadow-2xl bg-gradient-to-r from-slate-900 to-blue-900 border border-slate-700">
+            <div class="absolute -right-10 -top-10 w-48 h-48 bg-blue-500/20 rounded-full blur-3xl"></div>
+            <div class="p-8 relative z-10 flex justify-between items-center">
+                <div>
+                    <h2 class="text-2xl font-bold text-white">Genel Bakış</h2>
+                    <p class="text-slate-400 text-sm">Site istatistikleri ve mesaj durum raporu.</p>
+                </div>
+                <a href="/Default/Index" target="_blank" class="hidden md:flex items-center gap-2 bg-white/10 hover:bg-white/20 px-4 py-2 rounded-lg text-white text-sm font-bold transition-all border border-white/10">
+                    <span class="material-symbols-outlined text-[18px]">public</span>
+                    Siteye Git
+                </a>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+            <div class="bg-card-dark p-6 rounded-xl border border-slate-800 shadow-xl relative overflow-hidden group hover:border-indigo-500/50 transition-all">
+                <div class="absolute right-0 top-0 w-20 h-20 bg-indigo-500/10 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110"></div>
+                <div class="relative z-10">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="p-2 bg-indigo-500/20 rounded-lg text-indigo-400">
+                            <span class="material-symbols-outlined">mail</span>
+                        </div>
+                        <span class="text-slate-400 text-xs font-bold uppercase tracking-wider">Toplam Mesaj</span>
+                    </div>
+                    <h3 class="text-3xl font-bold text-white">@ViewBag.v1</h3>
+                </div>
+            </div>
+
+            <div class="bg-card-dark p-6 rounded-xl border border-slate-800 shadow-xl relative overflow-hidden group hover:border-amber-500/50 transition-all">
+                <div class="absolute right-0 top-0 w-20 h-20 bg-amber-500/10 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110"></div>
+                <div class="relative z-10">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="p-2 bg-amber-500/20 rounded-lg text-amber-400 animate-pulse">
+                            <span class="material-symbols-outlined">mark_email_unread</span>
+                        </div>
+                        <span class="text-slate-400 text-xs font-bold uppercase tracking-wider">Okunmamış</span>
+                    </div>
+                    <h3 class="text-3xl font-bold text-white">@ViewBag.v3</h3>
+                    <p class="text-amber-500/80 text-xs mt-1 font-bold">Yanıt Bekliyor</p>
+                </div>
+            </div>
+
+            <div class="bg-card-dark p-6 rounded-xl border border-slate-800 shadow-xl relative overflow-hidden group hover:border-emerald-500/50 transition-all">
+                <div class="absolute right-0 top-0 w-20 h-20 bg-emerald-500/10 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110"></div>
+                <div class="relative z-10">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="p-2 bg-emerald-500/20 rounded-lg text-emerald-400">
+                            <span class="material-symbols-outlined">mark_email_read</span>
+                        </div>
+                        <span class="text-slate-400 text-xs font-bold uppercase tracking-wider">Okunmuş</span>
+                    </div>
+                    <h3 class="text-3xl font-bold text-white">@ViewBag.v2</h3>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+            <div class="lg:col-span-2 bg-card-dark rounded-xl border border-slate-800 shadow-xl overflow-hidden">
+                <div class="p-6 border-b border-slate-800 flex justify-between items-center">
+                    <h3 class="text-lg font-bold text-white">Son Eklenen Projeler</h3>
+                    <a href="/Portfolio/Index" class="text-xs text-primary font-bold hover:underline">Tümünü Gör</a>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="bg-slate-900/50 text-xs text-slate-400 uppercase">
+                                <th class="px-6 py-3 font-semibold">#</th>
+                                <th class="px-6 py-3 font-semibold">Proje Görseli</th>
+                                <th class="px-6 py-3 font-semibold">Proje Adı</th>
+                                <th class="px-6 py-3 font-semibold">Durum</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800 text-sm">
+                            @if (Model.LastProjects != null)
+                            {
+                                @foreach (var item in Model.LastProjects)
+                                {
+                                    <tr class="hover:bg-slate-800/30 transition-colors">
+                                        <td class="px-6 py-4 text-slate-500 font-mono text-xs">@item.PortfolioId</td>
+                                        <td class="px-6 py-4">
+                                            <div class="w-12 h-8 rounded bg-slate-700 overflow-hidden border border-slate-600">
+                                                <img src="@item.ImageUrl" class="w-full h-full object-cover" />
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 font-bold text-white">@item.ProjectTitle</td>
+                                        <td class="px-6 py-4">
+                                            @if (item.Status == true)
+                                            {
+                                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                                                    ● Tamamlandı
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                                                    ● Devam Ediyor
+                                                </span>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="lg:col-span-1 space-y-6">
+
+                <div class="bg-card-dark rounded-xl border border-slate-800 shadow-xl p-6">
+                    <h3 class="text-lg font-bold text-white mb-4">Site Verileri</h3>
+
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-3 rounded-lg bg-slate-800/50 hover:bg-slate-800 transition-colors">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded bg-blue-500/20 text-blue-400 flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-sm">code_blocks</span>
+                                </div>
+                                <span class="text-sm font-medium text-slate-300">Toplam Proje</span>
+                            </div>
+                            <span class="text-white font-bold">@Model.ProjectCount</span>
+                        </div>
+
+                        <div class="flex items-center justify-between p-3 rounded-lg bg-slate-800/50 hover:bg-slate-800 transition-colors">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded bg-purple-500/20 text-purple-400 flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-sm">design_services</span>
+                                </div>
+                                <span class="text-sm font-medium text-slate-300">Hizmet Sayısı</span>
+                            </div>
+                            <span class="text-white font-bold">@Model.ServiceCount</span>
+                        </div>
+
+                        <div class="flex items-center justify-between p-3 rounded-lg bg-slate-800/50 hover:bg-slate-800 transition-colors">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded bg-pink-500/20 text-pink-400 flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-sm">reviews</span>
+                                </div>
+                                <span class="text-sm font-medium text-slate-300">Referanslar</span>
+                            </div>
+                            <span class="text-white font-bold">@Model.TestimonialCount</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-card-dark rounded-xl border border-slate-800 shadow-xl overflow-hidden">
+                    <div class="p-5 border-b border-slate-800 bg-slate-900/50">
+                        <h3 class="text-white font-bold text-sm uppercase tracking-wider flex items-center gap-2">
+                            <span class="material-symbols-outlined text-slate-400 text-lg">bolt</span>
+                            Hızlı Menü
+                        </h3>
+                    </div>
+
+                    <div class="p-4 space-y-3">
+
+                        <a href="/Portfolio/CreatePortfolio" class="group flex items-center justify-between p-3 rounded-lg bg-slate-800/40 border border-slate-700/50 hover:bg-emerald-500/10 hover:border-emerald-500/30 transition-all cursor-pointer">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center group-hover:bg-emerald-500 group-hover:text-white transition-colors">
+                                    <span class="material-symbols-outlined text-[18px]">code_blocks</span>
+                                </div>
+                                <span class="text-sm font-medium text-slate-300 group-hover:text-white transition-colors">Yeni Proje Ekle</span>
+                            </div>
+                            <span class="material-symbols-outlined text-slate-600 text-[18px] group-hover:text-emerald-500 group-hover:translate-x-1 transition-all">chevron_right</span>
+                        </a>
+
+                        <a href="/Service/CreateService" class="group flex items-center justify-between p-3 rounded-lg bg-slate-800/40 border border-slate-700/50 hover:bg-indigo-500/10 hover:border-indigo-500/30 transition-all cursor-pointer">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center group-hover:bg-indigo-500 group-hover:text-white transition-colors">
+                                    <span class="material-symbols-outlined text-[18px]">design_services</span>
+                                </div>
+                                <span class="text-sm font-medium text-slate-300 group-hover:text-white transition-colors">Yeni Hizmet Ekle</span>
+                            </div>
+                            <span class="material-symbols-outlined text-slate-600 text-[18px] group-hover:text-indigo-500 group-hover:translate-x-1 transition-all">chevron_right</span>
+                        </a>
+
+                        <a href="/Testimonial/CreateTestimonial" class="group flex items-center justify-between p-3 rounded-lg bg-slate-800/40 border border-slate-700/50 hover:bg-pink-500/10 hover:border-pink-500/30 transition-all cursor-pointer">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-pink-500/20 text-pink-400 flex items-center justify-center group-hover:bg-pink-500 group-hover:text-white transition-colors">
+                                    <span class="material-symbols-outlined text-[18px]">rate_review</span>
+                                </div>
+                                <span class="text-sm font-medium text-slate-300 group-hover:text-white transition-colors">Yeni Referans Ekle</span>
+                            </div>
+                            <span class="material-symbols-outlined text-slate-600 text-[18px] group-hover:text-pink-500 group-hover:translate-x-1 transition-all">chevron_right</span>
+                        </a>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>

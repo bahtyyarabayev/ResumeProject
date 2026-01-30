@@ -1,0 +1,43 @@
+﻿@model List<ResumeDemo.Entities.Service>
+
+<section id="services">
+
+	<div class="container">
+
+		<!-- section title -->
+		<h2 class="section-title wow fadeInUp">Hizmetlerim</h2>
+
+		<div class="spacer" data-height="60"></div>
+
+        <div class="row">
+
+            @foreach (var item in Model)
+            {
+                string bgColor = item.Title switch
+                {
+                    "Web Uygulama Geliştirme" => "#F97B8B",   // Pembe
+                    "Backend & API Development" => "#6C6CE5", // Mor
+                    "Cross-Platform Uygulama Geliştirme" => "#44D7B6", // Yeşil
+                    _ => "#F97B8B"
+                };
+
+                <div class="col-md-4">
+                    <div class="service-box rounded data-background padding-30 text-center text-light shadow-pink"
+                     data-color="@bgColor">
+
+                        <img src="@item.ImageUrl" alt="@item.Title" />
+                        <h3 class="mb-3 mt-0">@item.Title</h3>
+                        <p class="mb-0">@item.Description</p>
+                    </div>
+                </div>
+            }
+
+        </div>
+
+		<div class="mt-5 text-center">
+			<p class="mb-0">Bir Projeniz mi var? <a href="#contact">Buradan</a> bana yazın! 👋</p>
+		</div>
+
+	</div>
+
+</section>

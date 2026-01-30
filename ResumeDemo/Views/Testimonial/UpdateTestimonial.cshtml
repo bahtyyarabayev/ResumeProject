@@ -1,0 +1,75 @@
+﻿@model ResumeDemo.Entities.Testimonial
+
+@{
+    ViewData["Title"] = "UpdateTestimonial";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="flex-1 overflow-y-auto flex items-center justify-center p-8 relative">
+
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-pink-900/20 rounded-full blur-[100px]"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-900/10 rounded-full blur-[100px]"></div>
+    </div>
+
+    <div class="max-w-2xl w-full relative z-10">
+
+        <div class="text-center mb-8">
+            <h3 class="text-3xl font-bold text-white">Referansı Düzenle</h3>
+            <p class="text-slate-400 mt-2">@Model.NameSurname adlı kişinin yorumunu düzenliyorsunuz.</p>
+        </div>
+
+        <div class="bg-card-dark/80 backdrop-blur-md border border-slate-700 rounded-2xl shadow-2xl overflow-hidden">
+
+            <div class="h-1 w-full bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500"></div>
+
+            <div class="p-8">
+                <form method="post" class="space-y-6">
+                    <input type="hidden" asp-for="TestimonialId" />
+
+                    <div class="flex items-center gap-6 mb-6">
+                        <div class="relative group">
+                            <div class="w-20 h-20 rounded-full border-4 border-slate-800 overflow-hidden shadow-lg">
+                                <img src="@Model.ImageUrl" class="w-full h-full object-cover" onerror="this.src='https://ui-avatars.com/api/?name=X'" />
+                            </div>
+                            <div class="absolute -bottom-1 -right-1 bg-slate-700 text-white rounded-full p-1.5 border border-slate-600">
+                                <span class="material-symbols-outlined text-xs block">edit</span>
+                            </div>
+                        </div>
+
+                        <div class="flex-1 space-y-3">
+                            <div>
+                                <label class="text-xs font-bold text-slate-500 uppercase ml-1">Ad Soyad</label>
+                                <input type="text" asp-for="NameSurname" class="w-full px-3 py-2 bg-slate-900/50 border border-slate-600 rounded-lg text-white focus:border-pink-500 focus:outline-none transition-colors" />
+                            </div>
+                            <div>
+                                <label class="text-xs font-bold text-slate-500 uppercase ml-1">Unvan</label>
+                                <input type="text" asp-for="Title" class="w-full px-3 py-2 bg-slate-900/50 border border-slate-600 rounded-lg text-white focus:border-pink-500 focus:outline-none transition-colors" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="text-xs font-bold text-slate-500 uppercase ml-1">Görsel Bağlantısı</label>
+                        <input type="text" asp-for="ImageUrl" class="w-full px-3 py-2 bg-slate-900/50 border border-slate-600 rounded-lg text-slate-300 text-sm focus:border-pink-500 focus:outline-none transition-colors font-mono" />
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-slate-500 uppercase ml-1">Yorum Metni</label>
+                        <textarea asp-for="Comment" rows="6" class="w-full px-4 py-3 bg-slate-900/50 border border-slate-600 rounded-lg text-white focus:border-pink-500 focus:outline-none transition-colors leading-relaxed"></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 pt-4">
+                        <a href="/Testimonial/TestimonialList/" class="py-3 rounded-lg border border-slate-600 text-slate-300 hover:bg-slate-800 text-center font-bold transition-all">
+                            İptal
+                        </a>
+                        <button type="submit" class="py-3 rounded-lg bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white font-bold shadow-lg shadow-purple-900/20 transition-all transform hover:-translate-y-0.5">
+                            Değişiklikleri Kaydet
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>

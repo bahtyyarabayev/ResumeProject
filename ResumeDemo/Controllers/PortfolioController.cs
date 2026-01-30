@@ -1,0 +1,57 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using ResumeDemo.Context;
+using ResumeDemo.Entities;
+
+namespace ResumeDemo.Controllers
+{
+    public class PortfolioController : Controller
+    {
+        private readonly ResumeContext _context;
+
+        public PortfolioController(ResumeContext context)
+        {
+            _context = context;
+        }
+
+        public IActionResult PortfolioList()
+        {
+            var values= _context.Portfolios.ToList();
+            return View(values);
+        }
+        [HttpGet]
+        public IActionResult CreatePortfolio()
+        {
+            return View();
+        }
+        [HttpPost]
+        public IActionResult CreatePortfolio(Portfolio portfolio)
+        {
+            portfolio.Status = true;
+            _context.Portfolios.Add(portfolio);
+            _context.SaveChanges();
+            return RedirectToAction("PortfolioList");
+        }
+        public IActionResult DeletePortfolio(int id)
+        {
+            var values = _context.Portfolios.Find(id);
+            _context.Portfolios.Remove(values);
+            _context.SaveChanges();
+            return RedirectToAction("PortfolioList");
+
+        }
+        [HttpGet]
+        public IActionResult UpdatePortfolio(int id)
+        {
+            var values = _context.Portfolios.Find(id);
+            return View(values);
+        }
+        [HttpPost]
+        public IActionResult UpdatePortfolio(Portfolio portfolio)
+        {
+            _context.Portfolios.Update(portfolio);
+            _context.SaveChanges();
+            return RedirectToAction("PortfolioList");
+        }
+
+    }
+}
